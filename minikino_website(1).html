@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MiniKino — Монгол кино ертөнц</title>
+<style>
+:root{--bg:#101014;--panel:#1b1b22;--orange:#ff7a24;--muted:#aaa}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#fff;font-family:Arial,sans-serif}
+header{padding:18px 5%;display:flex;align-items:center;justify-content:space-between;background:#17171d;position:sticky;top:0}
+.logo{font-size:25px;font-weight:800;color:var(--orange)}nav a{color:#ddd;text-decoration:none;margin-left:18px;font-size:14px}
+.hero{padding:58px 6%;background:linear-gradient(90deg,#1c1512,#382014 65%,#17171d)}
+.hero h1{font-size:clamp(32px,6vw,58px);margin:0 0 12px}.hero p{color:#ddd;max-width:560px;line-height:1.6}
+.btn{background:var(--orange);color:#fff;border:0;border-radius:9px;padding:12px 20px;font-weight:bold}
+main{padding:28px 5%}.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px}
+input,select{background:var(--panel);border:1px solid #444;color:white;padding:12px;border-radius:8px;font-size:15px}
+input{flex:1;min-width:180px}.section-title{margin:28px 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:16px}
+.movie{background:var(--panel);border-radius:12px;overflow:hidden;border:1px solid #303039}
+.poster{height:190px;display:flex;align-items:center;justify-content:center;text-align:center;padding:14px;background:linear-gradient(145deg,#4b2116,#171721);font-size:23px;font-weight:800;color:#ffd5b8}
+.movie h3{font-size:16px;margin:12px 12px 5px}.movie p{font-size:13px;color:var(--muted);margin:0 12px 14px}
+footer{text-align:center;padding:30px;color:#888;border-top:1px solid #292932}
+@media(max-width:520px){nav a{margin-left:9px;font-size:12px}.hero{padding:42px 6%}}
+</style>
+</head>
+<body>
+<header><div class="logo">MiniKino</div><nav><a href="#home">Нүүр</a><a href="#movies">Кинонууд</a><a href="#about">Бидний тухай</a></nav></header>
+<section class="hero" id="home"><h1>Кино ертөнцөд тавтай морил!</h1><p>MiniKino — киноны мэдээлэл, төрөл жанр, сонирхолтой түүхүүдийг нэг дороос.</p><a href="#movies"><button class="btn">Кино үзэх</button></a></section>
+<main id="movies"><div class="tools"><input id="search" placeholder="Киноны нэрээр хайх..."><select id="genre"><option value="all">Бүх төрөл</option><option>Түүхэн</option><option>Адал явдал</option><option>Уран зөгнөлт</option><option>Инээдэм</option></select></div>
+<h2 class="section-title">Онцлох кинонууд</h2><div class="grid" id="grid">
+<article class="movie" data-genre="Түүхэн"><div class="poster">ЛУУГИЙН<br>НУУЦ ХҮЧ</div><h3>Луугийн нууц хүч</h3><p>Түүхэн · Уран зөгнөлт</p></article>
+<article class="movie" data-genre="Адал явдал"><div class="poster">НУУЦ<br>ЭРДЭНЭ</div><h3>Нууц эрдэнэ</h3><p>Адал явдал</p></article>
+<article class="movie" data-genre="Инээдэм"><div class="poster">ИНЭЭДТЭЙ<br>ӨДӨР</div><h3>Инээдтэй өдөр</h3><p>Инээдэм</p></article>
+<article class="movie" data-genre="Уран зөгнөлт"><div class="poster">ШИДЭТ<br>ЕРТӨНЦ</div><h3>Шидэт ертөнц</h3><p>Уран зөгнөлт</p></article>
+</div><p id="empty" hidden>Тохирох кино олдсонгүй.</p></main>
+<section id="about" style="padding:10px 5% 35px"><h2>MiniKino гэж юу вэ?</h2><p style="color:#bbb;line-height:1.6">Монгол хэл дээрх киноны мэдээлэл, танилцуулгыг хүргэхээр бүтээгдэж буй киноны сайт.</p></section>
+<footer>© 2026 MiniKino · Бүх эрх хуулиар хамгаалагдана.</footer>
+<script>
+const search=document.querySelector('#search'),genre=document.querySelector('#genre'),cards=[...document.querySelectorAll('.movie')],empty=document.querySelector('#empty');
+function filter(){let n=0;cards.forEach(c=>{let ok=c.innerText.toLowerCase().includes(search.value.toLowerCase())&&(genre.value==='all'||c.dataset.genre===genre.value);c.hidden=!ok;if(ok)n++});empty.hidden=n>0}
+search.addEventListener('input',filter);genre.addEventListener('change',filter);
+</script>
+</body></html>
